@@ -58,5 +58,7 @@ false. If back is specified, or neither is specified, the server returns the las
 The default is 24 hours. If the timestamp you provide for ?after is too far away from the current time,
 it is treated as back=24 and the is_new flag will be set to true to indicate this.
 
+**Note: responses from a ?back request may be stale for performance reasons. If you intend to get the
+latest status, make a secondary ?after request to ensure the data is up to date.**
 
 <sup>1</sup>: In this case, private means that functionality and shape of the API may change at any time.
