@@ -27,3 +27,7 @@ AS_DEV: 0 or 1, specifies whether tornado's debug/autoreload mode is enabled. Al
 AS_ASSET_JIT_SECRET: Hex string, case insensitive. The HMAC key to use for generating asset URLs. This must be the same on both Captain and Skyfarer configs, or else images will not load properly.
 
 ASTOOL_STORAGE: See astool's documentation. Used by some things in the utils image.
+
+AS_CANONICAL_REGION: A string in the format [astool_region_id]:[language_code] (e.g. `"jp:ja"`) that defines the canonical data source for the server. 
+
+AS_EXTRA_DICTIONARIES: A list of tuples in the format [astool_region_id]:[language_code]:[alternative_name], separated by ";" (e.g. `"en:en:English (Official);en:zh-TW:Traditional Chinese (Official)"`). It defines the alternative dictionaries the server can use. 
