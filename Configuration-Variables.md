@@ -30,4 +30,4 @@ ASTOOL_STORAGE: See astool's documentation. Used by some things in the utils ima
 
 AS_CANONICAL_REGION: A string in the format [astool_region_id]:[language_code] (e.g. `"jp:ja"`) that defines the canonical data source for the server. 
 
-AS_EXTRA_DICTIONARIES: A list of tuples in the format [astool_region_id]:[language_code]:[alternative_name], separated by ";" (e.g. `"en:en:English (Official);en:zh-TW:Traditional Chinese (Official)"`). It defines the alternative dictionaries the server can use. 
+AS_EXTRA_DICTIONARIES: A list of tuples in the format [astool_region_id]:[language_code]:[alternative_name], separated by ";" (e.g. `"en:en:English (Official);en:zh-TW:Traditional Chinese (Official)"`). It defines the alternative dictionaries the server can use. Note that the last field may contains spaces and also colons; they don't have to be escaped.
