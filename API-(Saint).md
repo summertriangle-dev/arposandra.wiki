@@ -17,7 +17,7 @@ GET /api/private/saint/[sid]/current/setup.json
 }
 ```
 
-where sid is a server ID.
+where sid is a server ID. The available server IDs are "jp" and "en".
 
 You can also substitute "current" for an event ID to get the same information for that event.
 
