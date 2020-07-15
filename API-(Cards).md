@@ -89,6 +89,11 @@ GET /api/private/cards/id/[ids].json
                     # see Skill.Effect def in libcard2.dataclasses
                     [2, 18, 600, 2, 2, 2, 2, 5],
                     ...
+                ],
+                "levels_2": [
+                    # Same content as "levels" if the skill has a secondary effect. 
+                    # If not, the key is set to null (not an empty list). The key is always present.
+                    ...
                 ]
             },
             "passive_skills": [
