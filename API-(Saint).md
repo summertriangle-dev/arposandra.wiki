@@ -61,4 +61,40 @@ it is treated as back=24 and the is_new flag will be set to true to indicate thi
 **Note: responses from a ?back request may be stale for performance reasons. If you intend to get the
 latest status, make a secondary ?after request to ensure the data is up to date.**
 
+You can also retrieve datasets for the top 20 positions in the ranking with the *top10.json* endpoint:
+
+```json
+GET /api/private/saint/[sid]/[eid]/top10.json?back=1
+
+{
+    "result": {
+        "is_new": true,
+        "datasets": {
+            "points.1": [
+                [
+                    1579674545.991459,
+                    22068,
+                    "Heartless"
+                ],
+                ...
+            ],
+            "points.2": [
+                [
+                    1579674545.991459,
+                    8323,
+                    "Nobody"
+                ],
+                ...
+            ],
+        }
+    }
+}
+```
+
+Specific to this endpoint is third value in each data point: it is the name of the player currently occupying the position.
+
+**Note**: For events before 20/09/2020, positions 11 to 20 were not recorded. In this case data points will still be returned, but the point value and player name will be null.
+
+**Note 2**: For events before 20/09/2020, player names were also not recorded. For the top 10 positions (which have valid point data), the name will be substituted with the string `"???"`.
+
 <sup>1</sup>: In this case, private means that functionality and shape of the API may change at any time.
