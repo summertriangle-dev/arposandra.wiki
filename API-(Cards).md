@@ -1,5 +1,9 @@
 The Cards private<sup>1</sup> API returns card data in a machine-friendly format.
 
+Updated 24/02/2021: Some keys now contain properly signed image URLs. They are
+guaranteed to be valid for at least 1 hour<sup>2</sup>. You should either use them
+immediately or cache them on your server for long-term use.
+
 **List all card IDs:**
 
 ```
@@ -47,13 +51,13 @@ GET /api/private/cards/id/[ids].json
             },
             "normal_appearance": {
                 "name": "二人きりの時間を過ごしたい",
-                "image_asset_path": "'\\=",
-                "thumbnail_asset_path": "A.T"
+                "image_asset_path": "http://domain.example/image/abcd.jpg",
+                "thumbnail_asset_path": "http://domain.example/image/abcd.png"
             },
             "idolized_appearance": {
                 "name": "ハートビート★スクールガール",
-                "image_asset_path": "9vC",
-                "thumbnail_asset_path": "V!F"
+                "image_asset_path": "http://domain.example/image/abcd.jpg",
+                "thumbnail_asset_path": "http://domain.example/image/abcd.png"
             },
             "active_skill": {
                 "id": 10023501,
@@ -139,3 +143,5 @@ You cannot pass a list of names, but other remarks above apply.
 -----
 
 <sup>1</sup>: In this case, private means that functionality and shape of the API may change at any time.
+
+<sup>2</sup>: In the current implementation they are valid forever, but you should not rely on this behaviour.
