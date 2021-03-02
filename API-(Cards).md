@@ -1,5 +1,11 @@
 The Cards private<sup>1</sup> API returns card data in a machine-friendly format.
 
+
+Updated 01/03/2021: The `with_accept_language` parameter has been removed. You were
+formerly able to pass it to request string translations according to the
+Accept-Language HTTP header. This is now always enabled. If you want the old behaviour,
+(i.e. Japanese strings) set your Accept-Language header to `ja_JP`.
+
 Updated 24/02/2021: Some keys now contain properly signed image URLs. They are
 guaranteed to be valid for at least 1 hour<sup>2</sup>. You should either use them
 immediately or cache them on your server for long-term use.
@@ -125,10 +131,6 @@ GET /api/private/cards/id/[ids].json
 ```
 
 [ids] is a comma separated list.
-
-You can pass the query parameter ?with_accept_language=1 to localize 
-titles according to the passed Accept-Language header. Strings from 
-TLInject will not be used, only configured dictionaries.
 
 **You can retrieve all cards of a particular member, named by their ID:**
 
