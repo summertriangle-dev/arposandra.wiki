@@ -61,6 +61,9 @@ it is treated as back=24 and the is_new flag will be set to true to indicate thi
 **Note: responses from a ?back request may be stale for performance reasons. If you intend to get the
 latest status, make a secondary ?after request to ensure the data is up to date.**
 
+**Note 2**: Standard tier data is currently not available for events of type "coop". For these events,
+you must use the top10 endpoint to fetch voltage rankings.
+
 You can also retrieve datasets for the top 20 positions in the ranking with the *top10.json* endpoint:
 
 ```json
