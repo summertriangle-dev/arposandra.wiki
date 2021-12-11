@@ -170,6 +170,7 @@ so be careful when using them.
 - `source`: The original source of the card (e.g. gacha, event reward, ...). A number that corresponds to one of the enums here:
   https://github.com/summertriangle-dev/arposandra/blob/e334baaacb51b29fd832844b2e350aafdda14676/captain/models/mine_models.py#L201 
   (starting with `unspec = 1`). This is extracted from JP news posts, so it can be incorrect.
+  **Note: since e_gacha_p2 will be removed eventually, the API maps a value of e_gacha_p2 (4) to e_gacha (3). Therefore, the source field will never be 4.**
 - `release_dates`: The original release date of the card on each server. A map of server IDs to ISO 8601 dates.
   Not all server IDs are guaranteed to exist.
  
