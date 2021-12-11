@@ -1,5 +1,6 @@
 The Cards private<sup>1</sup> API returns card data in a machine-friendly format.
 
+Updated 11/12/2021: `source` and `release_dates` fields have been added.
 
 Updated 01/03/2021: The `with_accept_language` parameter has been removed. You were
 formerly able to pass it to request string translations according to the
@@ -151,13 +152,16 @@ This object is returned where `(card)` is mentioned above.
     ],
     "costume_info": [
         ")2/", 202053001, null, null
-    ]
+    ],
+    "source": 3,
+    "release_dates": {
+        "en": "2021-09-04T06:00:00+00:00",
+        "jp": "2021-09-04T06:00:00+00:00"
+    }
 }
 ``` 
 
 ### Unreliable fields
-
-**Note: The field mentioned below is not live yet - this message will be removed when it is.**
 
 These fields in the card object are derived from other data sources, and so may
 be missing or incorrect. They can also change at any time without a corresponding master update,
@@ -166,6 +170,8 @@ so be careful when using them.
 - `source`: The original source of the card (e.g. gacha, event reward, ...). A number that corresponds to one of the enums here:
   https://github.com/summertriangle-dev/arposandra/blob/e334baaacb51b29fd832844b2e350aafdda14676/captain/models/mine_models.py#L201 
   (starting with `unspec = 1`). This is extracted from JP news posts, so it can be incorrect.
+- `release_dates`: The original release date of the card on each server. A map of server IDs to ISO 8601 dates.
+  Not all server IDs are guaranteed to exist.
  
 -----
 
